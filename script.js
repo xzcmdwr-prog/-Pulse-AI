@@ -9,20 +9,66 @@ function tr(k){return words[lang][k]||k}
 function msg(s){$("message").textContent=s}
 function setSafety(kind,text){$("safetyStatus").className="safety-status "+kind;$("safetyStatus").textContent=text}
 function quality(q){$("signalQuality").textContent=q>=65?(lang==="ar"?"جيدة":"Good"):q>=35?(lang==="ar"?"متوسطة":"Fair"):(lang==="ar"?"ضعيفة":"Weak");$("qualityBar").style.width=q+"%"}
-function timerTick(){$("timer").textContent=new Date((Date.now()-startedAt)).toISOString().slice(14,19)}
+function timerTick(){
+ const remaining=Math.max(0,30000-(Date.now()-startedAt));
+ const seconds=Math.ceil(remaining/1000);
+ $("timer").textContent="00:"+String(seconds).padStart(2,"0");
+ if(remaining<=0 && running) stop(true);
+}
 async function torch(track){try{await track.applyConstraints({advanced:[{torch:true}]})}catch(e){msg(lang==="ar"?"قد لا يدعم هذا الهاتف تشغيل الفلاش من المتصفح.":"This browser/device may not support torch control.")}}
 async function start(){
  if(running)return;
  if(!navigator.mediaDevices?.getUserMedia){msg(tr("startError"));return}
+
+ // يبدأ احتساب الثلاثين ثانية فور الضغط على زر البدء.
+ running=true;
+ frames=[];
+ lastEstimate=null;
+ startedAt=Date.now();
+ $("timer").textContent="00:30";
+ $("startBtn").disabled=true;
+ $("stopBtn").disabled=false;
+ $("statusText").textContent=tr("measuring");
+ document.querySelector(".live-dot").classList.add("active");
+ $("resultHint").textContent=tr("collect");
+ msg(tr("place"));
+ timer=setInterval(timerTick,100);
+
  try{
-  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:640},height:{ideal:480},frameRate:{ideal:30,max:30}}});
-  video.srcObject=stream;await video.play();
-  const track=stream.getVideoTracks()[0];await torch(track);
-  video.classList.add("visible");$("cameraOverlayText").hidden=true;
-  running=true;frames=[];startedAt=Date.now();$("startBtn").disabled=true;$("stopBtn").disabled=false;
-  $("statusText").textContent=tr("measuring");document.querySelector(".live-dot").classList.add("active");
-  $("resultHint").textContent=tr("collect");msg(tr("place"));timer=setInterval(timerTick,250);sample();
- }catch(e){msg(tr("startError"));stop(false)}
+  stream=await navigator.mediaDevices.getUserMedia({
+   audio:false,
+   video:{
+    facingMode:{ideal:"environment"},
+    width:{ideal:640},
+    height:{ideal:480},
+    frameRate:{ideal:30,max:30}
+   }
+  });
+
+  // إذا انتهت الثلاثون ثانية أثناء انتظار إذن الكاميرا، نغلق البث فور وصوله.
+  if(!running){
+   stream.getTracks().forEach(t=>t.stop());
+   stream=null;
+   return;
+  }
+
+  video.srcObject=stream;
+  await video.play();
+
+  if(!running)return;
+
+  const track=stream.getVideoTracks()[0];
+  await torch(track);
+
+  if(!running)return;
+
+  video.classList.add("visible");
+  $("cameraOverlayText").hidden=true;
+  sample();
+ }catch(e){
+  msg(tr("startError"));
+  stop(false);
+ }
 }
 function sample(){
  if(!running)return;
@@ -74,11 +120,16 @@ function classify(bpm){
 function save(bpm){const arr=JSON.parse(localStorage.getItem("pulseHistory")||"[]");arr.unshift({bpm,date:new Date().toLocaleString()});localStorage.setItem("pulseHistory",JSON.stringify(arr.slice(0,30)));renderHistory()}
 function renderHistory(){const arr=JSON.parse(localStorage.getItem("pulseHistory")||"[]");$("historyList").innerHTML=arr.length?arr.map(x=>`<div class="history-item"><strong>${x.bpm} BPM</strong><span>${x.date}</span></div>`).join(""):`<p class="empty-state">${tr("empty")}</p>`}
 function stop(show=true){
- running=false;cancelAnimationFrame(raf);clearInterval(timer);
+ if(!running)return;
+ running=false;
+ cancelAnimationFrame(raf);
+ clearInterval(timer);
+ timer=null;
  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
  video.classList.remove("visible");$("cameraOverlayText").hidden=false;
  $("startBtn").disabled=false;$("stopBtn").disabled=true;document.querySelector(".live-dot").classList.remove("active");
- $("statusText").textContent=tr("ready");if(show){if(lastEstimate)estimate(true);else msg(tr("invalid"))}
+ $("statusText").textContent=tr("ready");
+ if(show)estimate(true);
 }
 $("startBtn").addEventListener("click",start);$("stopBtn").addEventListener("click",()=>stop(true));
 $("clearBtn").addEventListener("click",()=>{localStorage.removeItem("pulseHistory");renderHistory()});
