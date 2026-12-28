@@ -1,0 +1,10 @@
+{
+  "name": "Pulse AI - نبض",
+  "short_name": "Pulse AI",
+  "description": "Educational camera-based pulse estimation prototype",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1322",
+  "theme_color": "#101a2b",
+  "icons": []
+}

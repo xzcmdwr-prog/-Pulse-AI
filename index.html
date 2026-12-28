@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Pulse AI - تجربة تعليمية لتقدير معدل النبض باستخدام كاميرا الهاتف">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Pulse AI | نبض</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">♥</div>
+      <div>
+        <p class="eyebrow">SMART HEALTH • EDUCATIONAL PROTOTYPE</p>
+        <h1>Pulse <span>AI</span></h1>
+        <p class="subtitle">مراقبة النبض بالكاميرا</p>
+      </div>
+      <button id="langBtn" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+    </header>
+
+    <section class="hero-card">
+      <div class="live-row"><span class="live-dot"></span><span id="statusText">جاهز للقياس</span></div>
+      <div class="bpm-wrap">
+        <div id="bpmValue" class="bpm">--</div>
+        <div class="bpm-unit">BPM</div>
+      </div>
+      <p id="resultHint" class="result-hint">ضعي طرف إصبعك برفق على الكاميرا الخلفية والفلاش.</p>
+      <div class="pulse-line" aria-hidden="true">
+        <svg viewBox="0 0 320 54" preserveAspectRatio="none">
+          <path d="M0 28 L38 28 L48 26 L58 30 L68 28 L80 28 L91 9 L103 46 L116 20 L128 28 L160 28 L172 26 L182 30 L193 28 L205 28 L216 9 L228 46 L241 20 L253 28 L320 28"/>
+        </svg>
+      </div>
+      <div class="timer-row"><span id="timerLabel">مدة القياس</span><strong id="timer">00:00</strong></div>
+    </section>
+
+    <section class="camera-card">
+      <div class="section-heading">
+        <div><p class="eyebrow">CAMERA SENSOR</p><h2 id="cameraTitle">قراءة الإشارة</h2></div>
+        <span class="camera-badge">PPG</span>
+      </div>
+      <div class="camera-frame">
+        <video id="camera" autoplay playsinline muted></video>
+        <div class="camera-overlay"><span id="cameraOverlayText">تظهر معاينة الكاميرا هنا</span></div>
+      </div>
+      <canvas id="sampleCanvas" width="64" height="64" hidden></canvas>
+      <div class="signal-meta">
+        <span id="signalLabel">جودة الإشارة</span>
+        <strong id="signalQuality">غير متاحة</strong>
+      </div>
+      <div class="quality-track"><div id="qualityBar"></div></div>
+      <p class="tip" id="tipText">استخدمي إصبعاً دافئاً، غطّي العدسة بالكامل دون ضغط قوي، وثبّتي الهاتف.</p>
+    </section>
+
+    <div class="actions">
+      <button id="startBtn" class="primary-btn" type="button">ابدئي القياس</button>
+      <button id="stopBtn" class="secondary-btn" type="button" disabled>إيقاف</button>
+    </div>
+    <p id="message" class="message" role="status">يتطلب تشغيل الكاميرا موافقتك، ويعمل الموقع عبر HTTPS أو localhost.</p>
+
+    <section class="history-card">
+      <div class="section-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2 id="historyTitle">سجل القياسات</h2></div><button id="clearBtn" class="text-btn" type="button">مسح</button></div>
+      <div id="historyList" class="history-list"><p class="empty-state" id="emptyText">لا توجد قياسات محفوظة بعد.</p></div>
+    </section>
+
+    <footer>
+      <strong>تنبيه مهم</strong>
+      <p id="disclaimer">هذا نموذج تعليمي أولي وليس جهازاً طبياً. النتائج تقديرية ولا تُستخدم للتشخيص أو لاتخاذ قرارات علاجية. قارني النتائج بجهاز موثوق، واطلبي المساعدة الطبية عند وجود أعراض مقلقة.</p>
+      <p class="footer-note">Pulse AI • Prototype v0.1</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
