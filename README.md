@@ -1,22 +1,25 @@
-# Pulse AI | نبض
+# Pulse AI | نبض — Prototype v0.2
 
-A bilingual, educational mobile-web prototype that explores estimating heart rate from fingertip color changes captured by a smartphone camera (camera-based PPG).
+An educational bilingual mobile-web prototype exploring camera-based optical pulse-signal capture at the **inner wrist**.
 
-## Files
-- `index.html` — app structure and Arabic/English interface
-- `style.css` — responsive visual design
-- `script.js` — camera access, optional torch request, signal sampling, rough peak-based BPM estimate, and local history
-- `manifest.json` — installable web-app metadata
-- `sw.js` — basic offline caching
-
-## Run it
-1. Upload all files to a GitHub repository.
-2. In GitHub, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-4. Wait for the Pages URL. Open it in Chrome on Android and allow camera permission.
-5. The camera requires a secure context (HTTPS or localhost). Torch control is optional and depends on device/browser support.
+## How it works
+- Requests the rear smartphone camera and attempts to enable its torch.
+- Samples average pixel intensity from a central camera region as a rough optical PPG signal.
+- Applies simple smoothing, peak detection and interval consistency checks.
+- Saves measurement history locally in the browser.
+- Includes an offline service worker cache after the first successful online visit.
 
 ## Important limitations
-This is a learning prototype, not a medical device. The current algorithm uses a simplified red-channel signal and basic peak detection. It can be inaccurate due to movement, pressure, lighting, skin perfusion, camera hardware, and frame-rate variation. It does not diagnose any condition and must not be used for treatment decisions. Validate against a trusted pulse oximeter or medical monitor under supervised testing before making any accuracy claims.
+This is **not a medical device** and is not validated for accurate wrist heart-rate measurement. Camera placement, flash-camera geometry, skin perfusion, movement, pressure, camera frame rate and device-specific processing can make the signal unusable or misleading. A phone camera is not a dedicated medical optical sensor. The displayed BPM and signal-quality estimate are experimental and must not be used for diagnosis, treatment, or emergency decisions.
 
-The app does not upload camera frames or measurements to a server. Measurement history is stored locally in the browser on the device.
+The 60–100 BPM range is a general reference for many adults at rest, not a universal normal range. Fitness, age, medicines, symptoms and activity matter. Seek urgent help for chest pain, severe shortness of breath, fainting or severe dizziness regardless of the displayed number.
+
+## Offline
+The service worker caches the app files after the first visit while online. Camera access still requires a secure HTTPS context and browser permission. Offline availability does not guarantee camera/torch support.
+
+## Files
+- `index.html` interface
+- `style.css` styling
+- `script.js` camera sampling, experimental signal processing, local history and safety messaging
+- `manifest.json` install metadata
+- `sw.js` offline cache
