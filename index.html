@@ -3,53 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101a2b">
-<meta name="description" content="Pulse AI - نموذج تعليمي لتقدير النبض بإشارة ضوئية من باطن المعصم">
+<meta name="theme-color" content="#0b101b">
+<meta name="description" content="Pulse AI - مساعد صحي ذكي">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
 <title>Pulse AI | نبض</title>
 </head>
 <body>
-<main class="app-shell">
-<header class="topbar">
- <div class="brand-mark">♥</div><div><p class="eyebrow">SMART HEALTH • EDUCATIONAL PROTOTYPE</p><h1>Pulse <span>AI</span></h1><p class="subtitle" data-i18n="subtitle">قياس النبض من المعصم</p></div>
- <button id="langBtn" class="lang-btn">EN</button>
-</header>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-mark">♥</div>
+    <div class="brand-copy">
+      <p class="eyebrow">SMART HEALTH • AI ASSISTANT</p>
+      <h1>Pulse <span>AI</span></h1>
+      <p class="subtitle">مساعدك الصحي الذكي</p>
+    </div>
+    <button id="langBtn" class="lang-btn" type="button">EN</button>
+  </header>
 
-<section class="hero-card">
- <div class="live-row"><span class="live-dot"></span><span id="statusText">جاهز للقياس</span></div>
- <div class="bpm-wrap"><div id="bpmValue" class="bpm">--</div><div class="bpm-unit">BPM</div></div>
- <p id="resultHint" class="result-hint">ضعي الكاميرا والفلاش على باطن المعصم.</p>
- <div class="pulse-line"><svg viewBox="0 0 320 54" preserveAspectRatio="none"><path d="M0 28 L38 28 L48 26 L58 30 L68 28 L80 28 L91 9 L103 46 L116 20 L128 28 L160 28 L172 26 L182 30 L193 28 L205 28 L216 9 L228 46 L241 20 L253 28 L320 28"/></svg></div>
- <div class="timer-row"><span data-i18n="duration">مدة القياس</span><strong id="timer">00:00</strong></div>
-</section>
+  <main id="pageViewport" class="page-viewport">
+    <!-- HOME -->
+    <section class="page active" data-page="home" aria-label="الرئيسية">
+      <div class="welcome-card">
+        <div>
+          <p class="eyebrow">WELCOME TO PULSE AI</p>
+          <h2>صحتك أقرب…<br><span>بخطوة ذكية</span></h2>
+          <p>اختاري الخدمة الصحية التي تريدين استخدامها.</p>
+        </div>
+        <div class="welcome-symbol">✚</div>
+      </div>
 
-<section class="camera-card">
- <div class="section-heading"><div><p class="eyebrow">OPTICAL PPG</p><h2 data-i18n="signal">التقاط الإشارة الضوئية</h2></div><span class="camera-badge">PPG</span></div>
- <div class="camera-frame"><video id="camera" autoplay playsinline muted></video><div class="camera-overlay" id="cameraOverlayText">معاينة الإشارة من المعصم</div></div>
- <canvas id="sampleCanvas" width="96" height="96" hidden></canvas>
- <div class="signal-meta"><span data-i18n="quality">جودة الإشارة</span><strong id="signalQuality">غير متاحة</strong></div>
- <div class="quality-track"><div id="qualityBar"></div></div>
- <p class="tip" data-i18n="tip">ضعي العدسة والفلاش برفق على باطن المعصم فوق منطقة النبض. ثبّتي الهاتف دون ضغط قوي.</p>
-</section>
+      <div class="section-title">
+        <div><p class="eyebrow">YOUR HEALTH TOOLS</p><h2>الخدمات الصحية</h2></div>
+        <span class="small-count">06 خدمات</span>
+      </div>
 
-<div class="actions"><button id="startBtn" class="primary-btn">ابدئي القياس</button><button id="stopBtn" class="secondary-btn" disabled>إيقاف</button></div>
-<p id="message" class="message" role="status">يحتاج تشغيل الكاميرا إلى إذن، ويعمل الموقع عبر HTTPS.</p>
+      <div class="service-grid">
+        <button class="service-card pulse-service" type="button" data-go="pulse">
+          <span class="service-icon">♡</span><strong>قياس النبض</strong>
+          <span class="service-desc">تقدير النبض بالكاميرا</span><span class="service-arrow">←</span>
+        </button>
+        <button class="service-card" type="button" data-go="prescription">
+          <span class="service-icon">✚</span><strong>تحليل الوصفات</strong>
+          <span class="service-desc">معلومات الأدوية والتنبيهات</span><span class="service-arrow">←</span>
+        </button>
+        <button class="service-card" type="button" data-go="symptoms">
+          <span class="service-icon">⌕</span><strong>تحليل الأعراض</strong>
+          <span class="service-desc">معلومات وإرشادات عامة</span><span class="service-arrow">←</span>
+        </button>
+        <button class="service-card" type="button" data-go="voice">
+          <span class="service-icon">◖</span><strong>المساعد الصوتي</strong>
+          <span class="service-desc">استمعي للشرح بصوت واضح</span><span class="service-arrow">←</span>
+        </button>
+        <button class="service-card" type="button" data-go="sleep">
+          <span class="service-icon">☾</span><strong>تحليل النوم</strong>
+          <span class="service-desc">متابعة عادات النوم</span><span class="service-arrow">←</span>
+        </button>
+        <button class="service-card" type="button" data-go="records">
+          <span class="service-icon">▤</span><strong>السجل الصحي</strong>
+          <span class="service-desc">مراجعة قياساتك المحفوظة</span><span class="service-arrow">←</span>
+        </button>
+      </div>
 
-<section class="safety-card">
- <div class="section-heading"><div><p class="eyebrow">HEALTH SAFETY</p><h2 data-i18n="safety">مؤشر السلامة</h2></div></div>
- <div id="safetyStatus" class="safety-status neutral">بانتظار قراءة موثوقة</div>
- <p id="safetyText">النطاق المعتاد لكثير من البالغين أثناء الراحة هو 60–100 نبضة/دقيقة. هذا مرجع عام وليس تشخيصاً.</p>
-</section>
+      <div class="home-note">
+        <span class="note-icon">ⓘ</span>
+        <p>Pulse AI نموذج تعليمي. المعلومات المعروضة لا تغني عن مراجعة الطبيب أو الصيدلي.</p>
+      </div>
+    </section>
 
-<section class="history-card">
- <div class="section-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2 data-i18n="history">سجل القياسات</h2></div><button id="clearBtn" class="text-btn">مسح</button></div>
- <div id="historyList" class="history-list"><p class="empty-state">لا توجد قياسات محفوظة بعد.</p></div>
-</section>
+    <!-- PULSE: existing measurement interface and IDs are preserved -->
+    <section class="page" data-page="pulse" aria-label="قياس النبض" hidden>
+      <button class="back-link" type="button" data-go="home">← الرئيسية</button>
+      <div class="page-heading"><p class="eyebrow">OPTICAL PULSE MONITOR</p><h2>قياس النبض</h2><p>تقدير تعليمي لمعدل ضربات القلب من باطن المعصم.</p></div>
 
-<footer><strong data-i18n="warning">تنبيه مهم</strong>
-<p data-i18n="disclaimer">هذا نموذج تعليمي وليس جهازاً طبياً. القياس من المعصم بالكاميرا قد يكون غير دقيق. لا تستخدميه للتشخيص أو العلاج. إذا ظهر ألم صدر أو ضيق نفس شديد أو إغماء فاطلبي الطوارئ، بغض النظر عن القراءة.</p>
-<p class="footer-note">Pulse AI • Prototype v0.2 • Offline-ready</p></footer>
-</main>
+      <section class="hero-card">
+        <div class="live-row"><span><span class="live-dot"></span><span id="statusText">جاهز للقياس</span></span><span class="camera-badge">PPG</span></div>
+        <div class="bpm-wrap"><div id="bpmValue" class="bpm">--</div><div class="bpm-unit">BPM</div></div>
+        <p id="resultHint" class="result-hint">ضعي الكاميرا والفلاش على باطن المعصم.</p>
+        <div class="pulse-line"><svg viewBox="0 0 320 54" preserveAspectRatio="none"><path d="M0 28 L38 28 L48 26 L58 30 L68 28 L80 28 L91 9 L103 46 L116 20 L128 28 L160 28 L172 26 L182 30 L193 28 L205 28 L216 9 L228 46 L241 20 L253 28 L320 28"/></svg></div>
+        <div class="timer-row"><span>مدة القياس</span><strong id="timer">00:00</strong></div>
+      </section>
+
+      <section class="camera-card">
+        <div class="section-heading"><div><p class="eyebrow">OPTICAL PPG</p><h2>التقاط الإشارة الضوئية</h2></div><span class="camera-badge">LIVE</span></div>
+        <div class="camera-frame"><video id="camera" autoplay playsinline muted></video><div class="camera-overlay" id="cameraOverlayText">معاينة الإشارة من المعصم</div></div>
+        <canvas id="sampleCanvas" width="96" height="96" hidden></canvas>
+        <div class="signal-meta"><span>جودة الإشارة</span><strong id="signalQuality">غير متاحة</strong></div>
+        <div class="quality-track"><div id="qualityBar"></div></div>
+        <p class="tip">ضعي العدسة والفلاش برفق على باطن المعصم فوق منطقة النبض. ثبّتي الهاتف دون ضغط قوي.</p>
+      </section>
+
+      <div class="actions"><button id="startBtn" class="primary-btn" type="button">ابدئي القياس</button><button id="stopBtn" class="secondary-btn" type="button" disabled>إيقاف</button></div>
+      <p id="message" class="message" role="status">يحتاج تشغيل الكاميرا إلى إذن، ويعمل الموقع عبر HTTPS.</p>
+
+      <section class="safety-card">
+        <div class="section-heading"><div><p class="eyebrow">HEALTH SAFETY</p><h2>مؤشر السلامة</h2></div></div>
+        <div id="safetyStatus" class="safety-status neutral">بانتظار قراءة موثوقة</div>
+        <p id="safetyText">النطاق المعتاد لكثير من البالغين أثناء الراحة هو 60–100 نبضة/دقيقة. هذا مرجع عام وليس تشخيصاً.</p>
+      </section>
+
+      <section class="history-card">
+        <div class="section-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2>سجل القياسات</h2></div><button id="clearBtn" class="text-btn" type="button">مسح</button></div>
+        <div id="historyList" class="history-list"><p class="empty-state">لا توجد قياسات محفوظة بعد.</p></div>
+      </section>
+      <footer><strong>تنبيه مهم</strong><p>هذا نموذج تعليمي وليس جهازاً طبياً. القياس من المعصم بالكاميرا قد يكون غير دقيق. لا تستخدميه للتشخيص أو العلاج. إذا ظهر ألم صدر أو ضيق نفس شديد أو إغماء فاطلبي الطوارئ، بغض النظر عن القراءة.</p><p class="footer-note">Pulse AI • Educational Prototype</p></footer>
+    </section>
+
+    <!-- PRESCRIPTION -->
+    <section class="page" data-page="prescription" hidden>
+      <button class="back-link" type="button" data-go="home">← الرئيسية</button>
+      <div class="page-heading"><p class="eyebrow">MEDICATION EXPLAINER</p><h2>تحليل الوصفات الطبية</h2><p>ارفعي صورة الوصفة لعرضها وتجهيزها لمرحلة القراءة والتحليل الذكي.</p></div>
+      <div class="feature-card">
+        <div class="feature-icon">✚</div><h3>افهمي أدويتك بصورة أوضح</h3>
+        <p>الهدف هو توضيح اسم الدواء واستخداماته وآثاره الجانبية والتحذيرات، بلغة بسيطة.</p>
+        <label class="upload-button" for="prescriptionFile">اختيار صورة الوصفة</label>
+        <input id="prescriptionFile" type="file" accept="image/*" hidden>
+        <div id="prescriptionPreview" class="upload-preview">لم يتم اختيار صورة بعد.</div>
+      </div>
+      <div class="notice-card"><strong>تنبيه مهم</strong><p>هذه الواجهة حالياً للعرض واختيار الصورة فقط. لم يتم ربط OCR أو الذكاء الاصطناعي بعد. لا تعتمدي على التطبيق لتحديد دواء غير واضح أو تغيير الجرعة؛ أكّدي الوصفة مع الصيدلي.</p></div>
+    </section>
+
+    <!-- SYMPTOMS -->
+    <section class="page" data-page="symptoms" hidden>
+      <button class="back-link" type="button" data-go="home">← الرئيسية</button>
+      <div class="page-heading"><p class="eyebrow">SYMPTOM GUIDE</p><h2>تحليل الأعراض</h2><p>واجهة مخصصة لجمع وصف الأعراض وتقديم معلومات صحية عامة.</p></div>
+      <div class="feature-card"><div class="feature-icon">⌕</div><h3>ما الذي تشعرين به؟</h3><p>ستتم إضافة أسئلة عن نوع العرض ومدته وشدته والأعراض المصاحبة.</p><div class="coming-soon">سيتم تفعيل التحليل الذكي لاحقاً</div></div>
+      <div class="notice-card"><strong>متى تطلبين المساعدة؟</strong><p>الأعراض الشديدة أو المفاجئة، مثل ألم الصدر أو صعوبة التنفس أو فقدان الوعي، تحتاج إلى مساعدة طبية عاجلة ولا تنتظر تحليلاً من التطبيق.</p></div>
+    </section>
+
+    <!-- VOICE -->
+    <section class="page" data-page="voice" hidden>
+      <button class="back-link" type="button" data-go="home">← الرئيسية</button>
+      <div class="page-heading"><p class="eyebrow">VOICE ASSISTANT</p><h2>المساعد الصوتي</h2><p>قراءة الشروحات بصوت مسموع لتسهيل استخدامها، خصوصاً لكبار السن.</p></div>
+      <div class="feature-card voice-card"><div class="voice-orb">♫</div><h3>استمعي إلى شرح تجريبي</h3><p id="voiceText">مرحباً بك في Pulse AI. هذا المساعد سيقرأ المعلومات الصحية بلغة عربية واضحة.</p><button id="speakBtn" class="primary-btn full-btn" type="button">▶ استمعي الآن</button><button id="stopSpeakBtn" class="secondary-btn full-btn" type="button">إيقاف الصوت</button></div>
+      <div class="notice-card"><strong>ملاحظة تقنية</strong><p>الصوت التجريبي يستخدم الأصوات المتاحة في الهاتف. المحادثة الصوتية الذكية تحتاج ربط خدمة إضافية لاحقاً.</p></div>
+    </section>
+
+    <!-- SLEEP -->
+    <section class="page" data-page="sleep" hidden>
+      <button class="back-link" type="button" data-go="home">← الرئيسية</button>
+      <div class="page-heading"><p class="eyebrow">SLEEP TRACKER</p><h2>تحليل النوم</h2><p>متابعة عادات النوم اعتماداً على البيانات التي يدخلها المستخدم.</p></div>
+      <div class="feature-card"><div class="feature-icon">☾</div><h3>نومك جزء من صحتك</h3><p>ستتم إضافة تسجيل وقت النوم والاستيقاظ، ثم عرض ملخصات واتجاهات أسبوعية.</p><div class="coming-soon">سيتم تفعيل سجل النوم لاحقاً</div></div>
+    </section>
+
+    <!-- RECORDS -->
+    <section class="page" data-page="records" hidden>
+      <button class="back-link" type="button" data-go="home">← الرئيسية</button>
+      <div class="page-heading"><p class="eyebrow">PERSONAL HEALTH</p><h2>السجل الصحي</h2><p>مكان موحد لمراجعة القياسات والبيانات التي تحفظينها داخل التطبيق.</p></div>
+      <section class="history-card"><div class="section-heading"><h2>قياسات النبض المحفوظة</h2><button id="clearRecordsBtn" class="text-btn" type="button">مسح السجل</button></div><div id="recordsList" class="history-list"><p class="empty-state">لا توجد قياسات محفوظة بعد.</p></div></section>
+      <div class="notice-card"><p>البيانات الحالية تُحفظ محلياً على هذا المتصفح. لا تحفظي معلومات طبية شديدة الحساسية على جهاز مشترك.</p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-item active" type="button" data-go="home"><span>⌂</span><small>الرئيسية</small></button>
+    <button class="nav-item" type="button" data-go="pulse"><span>♡</span><small>النبض</small></button>
+    <button class="nav-item" type="button" data-go="prescription"><span>✚</span><small>الوصفات</small></button>
+    <button class="nav-item" type="button" data-go="records"><span>▤</span><small>السجل</small></button>
+  </nav>
+</div>
 <script src="script.js"></script>
-</body></html>
+</body>
+</html>

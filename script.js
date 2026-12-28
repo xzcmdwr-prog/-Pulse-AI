@@ -19,93 +19,44 @@ async function torch(track){try{await track.applyConstraints({advanced:[{torch:t
 async function start(){
  if(running)return;
  if(!navigator.mediaDevices?.getUserMedia){msg(tr("startError"));return}
-
- // يبدأ احتساب الثلاثين ثانية فور الضغط على زر البدء.
- running=true;
- frames=[];
- lastEstimate=null;
- startedAt=Date.now();
- $("timer").textContent="00:30";
- $("startBtn").disabled=true;
- $("stopBtn").disabled=false;
- $("statusText").textContent=tr("measuring");
- document.querySelector(".live-dot").classList.add("active");
- $("resultHint").textContent=tr("collect");
- msg(tr("place"));
- timer=setInterval(timerTick,100);
-
+ running=true;frames=[];lastEstimate=null;startedAt=Date.now();
+ $("timer").textContent="00:30";$("startBtn").disabled=true;$("stopBtn").disabled=false;
+ $("statusText").textContent=tr("measuring");document.querySelector(".live-dot").classList.add("active");
+ $("resultHint").textContent=tr("collect");msg(tr("place"));timer=setInterval(timerTick,100);
  try{
-  stream=await navigator.mediaDevices.getUserMedia({
-   audio:false,
-   video:{
-    facingMode:{ideal:"environment"},
-    width:{ideal:640},
-    height:{ideal:480},
-    frameRate:{ideal:30,max:30}
-   }
-  });
-
-  // إذا انتهت الثلاثون ثانية أثناء انتظار إذن الكاميرا، نغلق البث فور وصوله.
-  if(!running){
-   stream.getTracks().forEach(t=>t.stop());
-   stream=null;
-   return;
-  }
-
-  video.srcObject=stream;
-  await video.play();
-
-  if(!running)return;
-
-  const track=stream.getVideoTracks()[0];
-  await torch(track);
-
-  if(!running)return;
-
-  video.classList.add("visible");
-  $("cameraOverlayText").hidden=true;
-  sample();
- }catch(e){
-  msg(tr("startError"));
-  stop(false);
- }
+  stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:640},height:{ideal:480},frameRate:{ideal:30,max:30}}});
+  if(!running){stream.getTracks().forEach(t=>t.stop());stream=null;return}
+  video.srcObject=stream;await video.play();if(!running)return;
+  const track=stream.getVideoTracks()[0];await torch(track);if(!running)return;
+  video.classList.add("visible");$("cameraOverlayText").hidden=true;sample();
+ }catch(e){msg(tr("startError"));stop(false)}
 }
 function sample(){
  if(!running)return;
  if(video.readyState>=2){
-  ctx.drawImage(video,0,0,96,96);
-  const d=ctx.getImageData(24,24,48,48).data;let r=0,g=0,b=0,n=0;
+  ctx.drawImage(video,0,0,96,96);const d=ctx.getImageData(24,24,48,48).data;let r=0,g=0,b=0,n=0;
   for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}
   frames.push({t:performance.now(),v:(r/n+g/n+b/n)/3,red:r/n,green:g/n});
   if(frames.length>1500)frames.shift();
-  const recent=frames.slice(-90);const vals=recent.map(x=>x.v);const mean=vals.reduce((a,b)=>a+b,0)/Math.max(vals.length,1);
-  const sd=Math.sqrt(vals.reduce((a,v)=>a+(v-mean)**2,0)/Math.max(vals.length,1));
-  quality(Math.max(0,Math.min(100,Math.round(sd*7))));
-  if(frames.length>90 && frames.length%30===0) estimate(false);
+  const recent=frames.slice(-90),vals=recent.map(x=>x.v),mean=vals.reduce((a,b)=>a+b,0)/Math.max(vals.length,1);
+  const sd=Math.sqrt(vals.reduce((a,v)=>a+(v-mean)**2,0)/Math.max(vals.length,1));quality(Math.max(0,Math.min(100,Math.round(sd*7))));
+  if(frames.length>90&&frames.length%30===0)estimate(false);
  }
  raf=requestAnimationFrame(sample)
 }
 function estimate(final=true){
  const data=frames.slice(-Math.min(frames.length,900));if(data.length<90){if(final)msg(tr("invalid"));return}
- const xs=data.map(x=>x.t), raw=data.map(x=>x.v), dt=(xs.at(-1)-xs[0])/Math.max(1,xs.length-1);
- const hz=1000/dt;if(hz<10||hz>60){if(final)msg(tr("invalid"));return}
- const mean=raw.reduce((a,b)=>a+b,0)/raw.length;
- const centered=raw.map(v=>v-mean);
+ const xs=data.map(x=>x.t),raw=data.map(x=>x.v),dt=(xs.at(-1)-xs[0])/Math.max(1,xs.length-1),hz=1000/dt;
+ if(hz<10||hz>60){if(final)msg(tr("invalid"));return}
+ const mean=raw.reduce((a,b)=>a+b,0)/raw.length,centered=raw.map(v=>v-mean);
  const smooth=centered.map((v,i)=>{let s=0,c=0;for(let j=Math.max(0,i-2);j<=Math.min(centered.length-1,i+2);j++){s+=centered[j];c++}return s/c});
- const minGap=Math.floor(hz*.35),maxGap=Math.floor(hz*1.5),peaks=[];
- for(let i=2;i<smooth.length-2;i++){
-  if(smooth[i]>smooth[i-1]&&smooth[i]>=smooth[i+1]&&smooth[i]>0){
-   if(!peaks.length||i-peaks.at(-1)>=minGap)peaks.push(i);
-   else if(smooth[i]>smooth[peaks.at(-1)])peaks[peaks.length-1]=i;
-  }
- }
+ const minGap=Math.floor(hz*.35),peaks=[];
+ for(let i=2;i<smooth.length-2;i++){if(smooth[i]>smooth[i-1]&&smooth[i]>=smooth[i+1]&&smooth[i]>0){if(!peaks.length||i-peaks.at(-1)>=minGap)peaks.push(i);else if(smooth[i]>smooth[peaks.at(-1)])peaks[peaks.length-1]=i}}
  const intervals=[];for(let i=1;i<peaks.length;i++){const sec=(xs[peaks[i]]-xs[peaks[i-1]])/1000;if(sec>=.35&&sec<=1.5)intervals.push(sec)}
  if(intervals.length<3){if(final)msg(tr("invalid"));return}
  intervals.sort((a,b)=>a-b);const med=intervals[Math.floor(intervals.length/2)],bpm=Math.round(60/med);
- const variability=intervals.filter(x=>Math.abs(x-med)<med*.2).length/intervals.length;
- const amplitude=Math.max(...smooth)-Math.min(...smooth);
- const q=Math.round(Math.min(100,variability*75+Math.min(25,amplitude*2)));
- quality(q);
+ const variability=intervals.filter(x=>Math.abs(x-med)<med*.2).length/intervals.length,amplitude=Math.max(...smooth)-Math.min(...smooth);
+ const q=Math.round(Math.min(100,variability*75+Math.min(25,amplitude*2)));quality(q);
  if(q<55||bpm<35||bpm>200){if(final)msg(tr("invalid"));return}
  lastEstimate=bpm;$("bpmValue").textContent=bpm;$("resultHint").textContent=tr("estimate");
  if(final){classify(bpm);save(bpm)}
@@ -117,22 +68,72 @@ function classify(bpm){
  else setSafety("danger",tr("danger"));
  $("safetyText").textContent=lang==="ar"?"النطاق 60–100 مرجع عام للبالغين أثناء الراحة. قد تختلف القراءة حسب العمر واللياقة والأدوية والنشاط. القراءة وحدها لا تشخّص حالة.":"60–100 bpm is a general adult resting reference. Age, fitness, medicines and activity affect pulse. A number alone is not a diagnosis.";
 }
-function save(bpm){const arr=JSON.parse(localStorage.getItem("pulseHistory")||"[]");arr.unshift({bpm,date:new Date().toLocaleString()});localStorage.setItem("pulseHistory",JSON.stringify(arr.slice(0,30)));renderHistory()}
-function renderHistory(){const arr=JSON.parse(localStorage.getItem("pulseHistory")||"[]");$("historyList").innerHTML=arr.length?arr.map(x=>`<div class="history-item"><strong>${x.bpm} BPM</strong><span>${x.date}</span></div>`).join(""):`<p class="empty-state">${tr("empty")}</p>`}
+function getHistory(){try{return JSON.parse(localStorage.getItem("pulseHistory")||"[]")}catch(e){return []}}
+function save(bpm){const arr=getHistory();arr.unshift({bpm,date:new Date().toLocaleString()});localStorage.setItem("pulseHistory",JSON.stringify(arr.slice(0,30)));renderHistory()}
+function historyMarkup(arr){return arr.length?arr.map(x=>`<div class="history-item"><strong>${Number(x.bpm)} BPM</strong><span>${String(x.date)}</span></div>`).join(""):`<p class="empty-state">${tr("empty")}</p>`}
+function renderHistory(){const html=historyMarkup(getHistory());$("historyList").innerHTML=html;$("recordsList").innerHTML=html}
 function stop(show=true){
- if(!running)return;
- running=false;
- cancelAnimationFrame(raf);
- clearInterval(timer);
- timer=null;
+ if(!running)return;running=false;cancelAnimationFrame(raf);clearInterval(timer);timer=null;
  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
- video.classList.remove("visible");$("cameraOverlayText").hidden=false;
- $("startBtn").disabled=false;$("stopBtn").disabled=true;document.querySelector(".live-dot").classList.remove("active");
- $("statusText").textContent=tr("ready");
+ video.classList.remove("visible");$("cameraOverlayText").hidden=false;$("startBtn").disabled=false;$("stopBtn").disabled=true;
+ document.querySelector(".live-dot").classList.remove("active");$("statusText").textContent=tr("ready");
  if(show)estimate(true);
 }
-$("startBtn").addEventListener("click",start);$("stopBtn").addEventListener("click",()=>stop(true));
-$("clearBtn").addEventListener("click",()=>{localStorage.removeItem("pulseHistory");renderHistory()});
-$("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";$("langBtn").textContent=lang==="ar"?"EN":"عربي";$("statusText").textContent=tr("ready");$("resultHint").textContent=tr("place");$("message").textContent=tr("offline");renderHistory()});
+$("startBtn").addEventListener("click",start);
+$("stopBtn").addEventListener("click",()=>stop(true));
+function clearHistory(){localStorage.removeItem("pulseHistory");renderHistory()}
+$("clearBtn").addEventListener("click",clearHistory);
+$("clearRecordsBtn").addEventListener("click",clearHistory);
+$("langBtn").addEventListener("click",()=>{
+ lang=lang==="ar"?"en":"ar";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("langBtn").textContent=lang==="ar"?"EN":"عربي";$("statusText").textContent=tr("ready");$("resultHint").textContent=tr("place");msg(tr("offline"));renderHistory();
+});
+
+// Page navigation: cards, bottom navigation and swipe all use the same page controller.
+const pageOrder=["home","pulse","prescription","symptoms","voice","sleep","records"];
+let currentPage="home",touchStart=null;
+function showPage(name){
+ if(!pageOrder.includes(name))return;
+ if(currentPage==="pulse"&&name!=="pulse"&&running)stop(false);
+ currentPage=name;
+ document.querySelectorAll(".page").forEach(p=>{const active=p.dataset.page===name;p.hidden=!active;p.classList.toggle("active",active)});
+ document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.go===name));
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(name==="records")renderHistory();
+}
+document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.go)));
+const viewport=$("pageViewport");
+viewport.addEventListener("touchstart",e=>{if(e.touches.length===1)touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+viewport.addEventListener("touchend",e=>{
+ if(!touchStart)return;
+ const dx=e.changedTouches[0].clientX-touchStart.x,dy=e.changedTouches[0].clientY-touchStart.y;touchStart=null;
+ if(Math.abs(dx)<75||Math.abs(dx)<Math.abs(dy)*1.25)return;
+ const index=pageOrder.indexOf(currentPage);
+ // In RTL, a leftward swipe advances to the next service.
+ const next=dx<0?index+1:index-1;
+ if(next>=0&&next<pageOrder.length)showPage(pageOrder[next]);
+},{passive:true});
+
+// Local preview only; OCR and AI interpretation are not connected yet.
+let previewUrl=null;
+$("prescriptionFile").addEventListener("change",e=>{
+ const file=e.target.files&&e.target.files[0],box=$("prescriptionPreview");
+ if(!file){box.textContent="لم يتم اختيار صورة بعد.";return}
+ if(!file.type.startsWith("image/")){box.textContent="اختاري ملف صورة صالحاً.";return}
+ if(previewUrl)URL.revokeObjectURL(previewUrl);
+ previewUrl=URL.createObjectURL(file);
+ const img=document.createElement("img");img.src=previewUrl;img.alt="معاينة صورة الوصفة";
+ box.replaceChildren(img);
+});
+
+// Simple device text-to-speech demonstration.
+$("speakBtn").addEventListener("click",()=>{
+ if(!("speechSynthesis"in window)){ $("voiceText").textContent="المتصفح لا يدعم القراءة الصوتية على هذا الجهاز.";return}
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance("مرحباً بك في نبض الذكاء الاصطناعي. هذا شرح صوتي تجريبي. ستتمكنين لاحقاً من الاستماع إلى شرح معلوماتك الصحية بلغة عربية واضحة.");
+ utterance.lang="ar";utterance.rate=.9;window.speechSynthesis.speak(utterance);
+});
+$("stopSpeakBtn").addEventListener("click",()=>{if("speechSynthesis"in window)window.speechSynthesis.cancel()});
+window.addEventListener("pagehide",()=>{if(running)stop(false);if("speechSynthesis"in window)window.speechSynthesis.cancel()});
 if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-renderHistory();msg(tr("offline"));setSafety("neutral",lang==="ar"?"بانتظار قراءة موثوقة":"Waiting for a reliable reading");
+renderHistory();msg(tr("offline"));setSafety("neutral","بانتظار قراءة موثوقة");
