@@ -108,16 +108,55 @@ document.addEventListener("click",e=>{
  showPage(button.dataset.go);
 });
 
-// Local preview only; OCR and AI interpretation are not connected yet.
-let previewUrl=null;
-$("prescriptionFile").addEventListener("change",e=>{
- const file=e.target.files&&e.target.files[0],box=$("prescriptionPreview");
- if(!file){box.textContent="لم يتم اختيار صورة بعد.";return}
- if(!file.type.startsWith("image/")){box.textContent="اختاري ملف صورة صالحاً.";return}
+// Prescription OCR: local in-browser text recognition (Arabic + English).
+let previewUrl=null, selectedPrescription=null, ocrWorker=null, ocrBusy=false;
+const prescriptionInput=$("prescriptionFile"), previewBox=$("prescriptionPreview"), runOcrBtn=$("runOcrBtn");
+const ocrStatus=$("ocrStatus"), ocrResult=$("ocrResult"), ocrProgressWrap=$("ocrProgressWrap");
+function setOcrStatus(text){ocrStatus.textContent=text}
+function setOcrProgress(value,label){
+ const percent=Math.max(0,Math.min(100,Math.round((value||0)*100)));
+ $("ocrProgressBar").style.width=percent+"%";
+ $("ocrProgressLabel").textContent=label||("تقدم القراءة: "+percent+"٪");
+}
+prescriptionInput.addEventListener("change",e=>{
+ const file=e.target.files&&e.target.files[0];
+ selectedPrescription=null;runOcrBtn.disabled=true;ocrResult.value="";$("copyOcrBtn").disabled=true;
+ if(!file){previewBox.textContent="لم يتم اختيار صورة بعد.";setOcrStatus("اختاري صورة واضحة لبدء القراءة.");return}
+ if(!file.type.startsWith("image/")){previewBox.textContent="اختاري ملف صورة صالحاً.";setOcrStatus("الملف المختار ليس صورة.");return}
+ if(file.size>12*1024*1024){previewBox.textContent="حجم الصورة أكبر من 12 MB.";setOcrStatus("اختاري صورة أصغر من 12 ميغابايت.");return}
+ selectedPrescription=file;
  if(previewUrl)URL.revokeObjectURL(previewUrl);
  previewUrl=URL.createObjectURL(file);
  const img=document.createElement("img");img.src=previewUrl;img.alt="معاينة صورة الوصفة";
- box.replaceChildren(img);
+ previewBox.replaceChildren(img);runOcrBtn.disabled=false;
+ setOcrStatus("تم اختيار الصورة. اضغطي استخراج النص لبدء OCR.");
+});
+runOcrBtn.addEventListener("click",async()=>{
+ if(!selectedPrescription||ocrBusy)return;
+ if(!window.Tesseract){setOcrStatus("تعذر تحميل محرك OCR. تحققي من اتصال الإنترنت ثم أعيدي فتح الصفحة.");return}
+ ocrBusy=true;runOcrBtn.disabled=true;ocrProgressWrap.hidden=false;setOcrProgress(0,"تحميل محرك OCR وبيانات العربية والإنجليزية…");
+ setOcrStatus("قد يستغرق التحضير الأول عدة دقائق حسب سرعة الإنترنت.");
+ try{
+  if(!ocrWorker){
+   ocrWorker=await Tesseract.createWorker("ara+eng",1,{logger:m=>{
+    if(m.status){const pct=typeof m.progress==="number"?m.progress:0;setOcrProgress(pct,m.status+" — "+Math.round(pct*100)+"٪")}
+   }});
+  }
+  setOcrStatus("جارٍ قراءة النص من الصورة…");
+  const result=await ocrWorker.recognize(selectedPrescription);
+  const extracted=(result.data.text||"").trim();
+  ocrResult.value=extracted;
+  $("copyOcrBtn").disabled=!extracted;
+  if(extracted){setOcrStatus("انتهت القراءة. راجعي كل اسم دواء ورقم وجرعة يدوياً قبل الاعتماد عليها.");setOcrProgress(1,"اكتملت القراءة");}
+  else{setOcrStatus("لم يتمكن OCR من استخراج نص واضح. جرّبي صورة أقرب وأوضح وبإضاءة جيدة.");}
+ }catch(err){
+  console.error("OCR error:",err);
+  setOcrStatus("تعذرت قراءة الصورة. تأكدي من الإنترنت ثم أعيدي المحاولة. إذا استمرت المشكلة جرّبي صورة أوضح.");
+ }finally{ocrBusy=false;runOcrBtn.disabled=!selectedPrescription;}
+});
+$("copyOcrBtn").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(ocrResult.value);setOcrStatus("تم نسخ النص. راجعيه قبل استخدامه.");}
+ catch(e){ocrResult.focus();ocrResult.select();setOcrStatus("حددي النص وانسخيه يدوياً.");}
 });
 
 // Simple device text-to-speech demonstration.

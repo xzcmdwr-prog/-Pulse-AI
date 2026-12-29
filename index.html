@@ -109,15 +109,21 @@
     <!-- PRESCRIPTION -->
     <section class="page" data-page="prescription" hidden>
       <button class="back-link" type="button" data-go="home">← الرئيسية</button>
-      <div class="page-heading"><p class="eyebrow">MEDICATION EXPLAINER</p><h2>تحليل الوصفات الطبية</h2><p>ارفعي صورة الوصفة لعرضها وتجهيزها لمرحلة القراءة والتحليل الذكي.</p></div>
+      <div class="page-heading"><p class="eyebrow">MEDICATION EXPLAINER</p><h2>تحليل الوصفات الطبية</h2><p>ارفعي صورة واضحة لاستخراج النص العربي والإنجليزي منها، ثم راجعي النص قبل استخدامه.</p></div>
       <div class="feature-card">
         <div class="feature-icon">✚</div><h3>افهمي أدويتك بصورة أوضح</h3>
         <p>الهدف هو توضيح اسم الدواء واستخداماته وآثاره الجانبية والتحذيرات، بلغة بسيطة.</p>
         <label class="upload-button" for="prescriptionFile">اختيار صورة الوصفة</label>
         <input id="prescriptionFile" type="file" accept="image/*" hidden>
         <div id="prescriptionPreview" class="upload-preview">لم يتم اختيار صورة بعد.</div>
+        <button id="runOcrBtn" class="primary-btn full-btn" type="button" disabled>استخراج النص من الوصفة</button>
+        <p id="ocrStatus" class="message" role="status">اختاري صورة واضحة لبدء القراءة.</p>
+        <div id="ocrProgressWrap" class="ocr-progress-wrap" hidden><div class="ocr-progress-track"><div id="ocrProgressBar"></div></div><small id="ocrProgressLabel">جارٍ تجهيز محرك القراءة…</small></div>
+        <label class="ocr-result-label" for="ocrResult">النص المستخرج — راجعيه وصححيه</label>
+        <textarea id="ocrResult" class="ocr-result" rows="7" placeholder="سيظهر النص المستخرج هنا…" spellcheck="false"></textarea>
+        <button id="copyOcrBtn" class="secondary-btn full-btn" type="button" disabled>نسخ النص المستخرج</button>
       </div>
-      <div class="notice-card"><strong>تنبيه مهم</strong><p>هذه الواجهة حالياً للعرض واختيار الصورة فقط. لم يتم ربط OCR أو الذكاء الاصطناعي بعد. لا تعتمدي على التطبيق لتحديد دواء غير واضح أو تغيير الجرعة؛ أكّدي الوصفة مع الصيدلي.</p></div>
+      <div class="notice-card"><strong>تنبيه طبي مهم</strong><p>تقنية OCR تتعرف على الحروف وقد تخطئ، خصوصاً مع الخط اليدوي أو الصور غير الواضحة. لا تعتمدي على النص المستخرج لتحديد اسم الدواء أو الجرعة قبل مراجعته مع الصيدلي أو الطبيب. هذه المرحلة تستخرج النص فقط ولا تشخّص ولا تحلل الأدوية.</p></div>
     </section>
 
     <!-- SYMPTOMS -->
@@ -159,6 +165,7 @@
     <button class="nav-item" type="button" data-go="records"><span>▤</span><small>السجل</small></button>
   </nav>
 </div>
-<script src="script.js?v=3"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

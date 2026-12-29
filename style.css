@@ -63,3 +63,11 @@ button:focus-visible{outline:2px solid #6ce0d0;outline-offset:3px}
 .nav-item{border:0;background:transparent;color:#8796ad;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px;padding:3px 8px}
 .nav-item span{font-size:23px;line-height:1.1}.nav-item small{font-size:10px}.nav-item.active{color:var(--teal)}
 @media(max-width:380px){.app-shell{padding-inline:12px}.service-tile{flex-basis:116px;min-height:134px}.welcome-card{padding:17px}.welcome-symbol{width:64px;height:64px;flex-basis:64px;font-size:38px}.bpm{font-size:68px}}
+
+.ocr-progress-wrap{margin-top:12px;background:#202c40;border-radius:12px;padding:12px;color:#b8c5d8;font-size:12px}
+.ocr-progress-track{height:8px;background:#344158;border-radius:20px;overflow:hidden;margin-bottom:8px}
+.ocr-progress-track div{height:100%;width:0;background:#46c9ad;transition:width .25s}
+.ocr-result-label{display:block;margin-top:18px;margin-bottom:8px;color:#dbe6f5;font-size:13px;font-weight:700}
+.ocr-result{display:block;width:100%;box-sizing:border-box;resize:vertical;min-height:150px;border:1px solid #35475f;border-radius:13px;background:#0f1928;color:#f4f7fb;padding:13px;font:14px/1.9 system-ui,sans-serif;direction:auto;text-align:start;outline:none}
+.ocr-result:focus{border-color:#46c9ad}
+.full-btn:disabled{opacity:.45;cursor:not-allowed}
