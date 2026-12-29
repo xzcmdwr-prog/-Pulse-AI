@@ -6,8 +6,17 @@
 <meta name="theme-color" content="#0b101b">
 <meta name="description" content="Pulse AI - مساعد صحي ذكي">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <title>Pulse AI | نبض</title>
+<style>
+.prescription-actions{display:grid;gap:10px;margin-top:14px}
+.prescription-result{margin-top:16px;background:#111b2a;border:1px solid #34465f;border-radius:16px;padding:15px}
+.prescription-result h3{margin:0 0 10px;color:#75d9cd;font-size:17px}
+.prescription-result-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;font-size:14px;color:#eef3fa}
+.prescription-status{min-height:24px;margin:12px 0;color:#b8c5d8;font-size:13px;line-height:1.7}
+.prescription-warning{margin-top:12px;padding:12px;border-radius:12px;background:#49391e;color:#ffe0a0;font-size:12px;line-height:1.8}
+#runPrescriptionBtn:disabled{opacity:.5;cursor:not-allowed}
+</style>
 </head>
 <body>
 <div class="app-shell">
@@ -20,9 +29,7 @@
     </div>
     <button id="langBtn" class="lang-btn" type="button">EN</button>
   </header>
-
   <main id="pageViewport" class="page-viewport">
-    <!-- HOME -->
     <section class="page active" data-page="home" aria-label="الرئيسية">
       <div class="welcome-card">
         <div>
@@ -32,47 +39,27 @@
         </div>
         <div class="welcome-symbol">✚</div>
       </div>
-
       <div class="section-title">
         <div><p class="eyebrow">YOUR HEALTH TOOLS</p><h2>الخدمات الصحية</h2></div>
         <span class="small-count">06 خدمات</span>
       </div>
-
       <div class="service-carousel-wrap">
         <div class="service-carousel" id="serviceCarousel" aria-label="اسحبي يميناً ويساراً لاستعراض الخدمات">
-          <button class="service-tile pulse-service" type="button" data-go="pulse" aria-label="فتح قياس النبض">
-            <span class="service-icon">♡</span><strong>قياس النبض</strong><small>الكاميرا</small>
-          </button>
-          <button class="service-tile" type="button" data-go="prescription" aria-label="فتح تحليل الوصفات">
-            <span class="service-icon">✚</span><strong>الوصفات</strong><small>الأدوية</small>
-          </button>
-          <button class="service-tile" type="button" data-go="symptoms" aria-label="فتح تحليل الأعراض">
-            <span class="service-icon">⌕</span><strong>الأعراض</strong><small>إرشادات</small>
-          </button>
-          <button class="service-tile" type="button" data-go="voice" aria-label="فتح المساعد الصوتي">
-            <span class="service-icon">♫</span><strong>المساعد الصوتي</strong><small>استماع</small>
-          </button>
-          <button class="service-tile" type="button" data-go="sleep" aria-label="فتح تحليل النوم">
-            <span class="service-icon">☾</span><strong>النوم</strong><small>المتابعة</small>
-          </button>
-          <button class="service-tile" type="button" data-go="records" aria-label="فتح السجل الصحي">
-            <span class="service-icon">▤</span><strong>السجل الصحي</strong><small>قياساتك</small>
-          </button>
+          <button class="service-tile pulse-service" type="button" data-go="pulse" aria-label="فتح قياس النبض"><span class="service-icon">♡</span><strong>قياس النبض</strong><small>الكاميرا</small></button>
+          <button class="service-tile" type="button" data-go="prescription" aria-label="فتح تحليل الوصفات"><span class="service-icon">✚</span><strong>الوصفات</strong><small>الأدوية</small></button>
+          <button class="service-tile" type="button" data-go="symptoms" aria-label="فتح تحليل الأعراض"><span class="service-icon">⌕</span><strong>الأعراض</strong><small>إرشادات</small></button>
+          <button class="service-tile" type="button" data-go="voice" aria-label="فتح المساعد الصوتي"><span class="service-icon">♫</span><strong>المساعد الصوتي</strong><small>استماع</small></button>
+          <button class="service-tile" type="button" data-go="sleep" aria-label="فتح تحليل النوم"><span class="service-icon">☾</span><strong>النوم</strong><small>المتابعة</small></button>
+          <button class="service-tile" type="button" data-go="records" aria-label="فتح السجل الصحي"><span class="service-icon">▤</span><strong>السجل الصحي</strong><small>قياساتك</small></button>
         </div>
         <div class="carousel-hint"><span>اسحبي لاستعراض بقية الخدمات</span><span class="carousel-dots">● ● ●</span></div>
       </div>
-
-      <div class="home-note">
-        <span class="note-icon">ⓘ</span>
-        <p>Pulse AI نموذج تعليمي. المعلومات المعروضة لا تغني عن مراجعة الطبيب أو الصيدلي.</p>
-      </div>
+      <div class="home-note"><span class="note-icon">ⓘ</span><p>Pulse AI يقدم معلومات إرشادية ولا يستبدل الطبيب أو الصيدلي.</p></div>
     </section>
 
-    <!-- PULSE: existing measurement interface and IDs are preserved -->
     <section class="page" data-page="pulse" aria-label="قياس النبض" hidden>
       <button class="back-link" type="button" data-go="home">← الرئيسية</button>
       <div class="page-heading"><p class="eyebrow">OPTICAL PULSE MONITOR</p><h2>قياس النبض</h2><p>تقدير تعليمي لمعدل ضربات القلب من باطن المعصم.</p></div>
-
       <section class="hero-card">
         <div class="live-row"><span><span class="live-dot"></span><span id="statusText">جاهز للقياس</span></span><span class="camera-badge">PPG</span></div>
         <div class="bpm-wrap"><div id="bpmValue" class="bpm">--</div><div class="bpm-unit">BPM</div></div>
@@ -80,7 +67,6 @@
         <div class="pulse-line"><svg viewBox="0 0 320 54" preserveAspectRatio="none"><path d="M0 28 L38 28 L48 26 L58 30 L68 28 L80 28 L91 9 L103 46 L116 20 L128 28 L160 28 L172 26 L182 30 L193 28 L205 28 L216 9 L228 46 L241 20 L253 28 L320 28"/></svg></div>
         <div class="timer-row"><span>مدة القياس</span><strong id="timer">00:00</strong></div>
       </section>
-
       <section class="camera-card">
         <div class="section-heading"><div><p class="eyebrow">OPTICAL PPG</p><h2>التقاط الإشارة الضوئية</h2></div><span class="camera-badge">LIVE</span></div>
         <div class="camera-frame"><video id="camera" autoplay playsinline muted></video><div class="camera-overlay" id="cameraOverlayText">معاينة الإشارة من المعصم</div></div>
@@ -89,44 +75,36 @@
         <div class="quality-track"><div id="qualityBar"></div></div>
         <p class="tip">ضعي العدسة والفلاش برفق على باطن المعصم فوق منطقة النبض. ثبّتي الهاتف دون ضغط قوي.</p>
       </section>
-
       <div class="actions"><button id="startBtn" class="primary-btn" type="button">ابدئي القياس</button><button id="stopBtn" class="secondary-btn" type="button" disabled>إيقاف</button></div>
       <p id="message" class="message" role="status">يحتاج تشغيل الكاميرا إلى إذن، ويعمل الموقع عبر HTTPS.</p>
-
-      <section class="safety-card">
-        <div class="section-heading"><div><p class="eyebrow">HEALTH SAFETY</p><h2>مؤشر السلامة</h2></div></div>
-        <div id="safetyStatus" class="safety-status neutral">بانتظار قراءة موثوقة</div>
-        <p id="safetyText">النطاق المعتاد لكثير من البالغين أثناء الراحة هو 60–100 نبضة/دقيقة. هذا مرجع عام وليس تشخيصاً.</p>
-      </section>
-
-      <section class="history-card">
-        <div class="section-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2>سجل القياسات</h2></div><button id="clearBtn" class="text-btn" type="button">مسح</button></div>
-        <div id="historyList" class="history-list"><p class="empty-state">لا توجد قياسات محفوظة بعد.</p></div>
-      </section>
+      <section class="safety-card"><div class="section-heading"><div><p class="eyebrow">HEALTH SAFETY</p><h2>مؤشر السلامة</h2></div></div><div id="safetyStatus" class="safety-status neutral">بانتظار قراءة موثوقة</div><p id="safetyText">النطاق المعتاد لكثير من البالغين أثناء الراحة هو 60–100 نبضة/دقيقة. هذا مرجع عام وليس تشخيصاً.</p></section>
+      <section class="history-card"><div class="section-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2>سجل القياسات</h2></div><button id="clearBtn" class="text-btn" type="button">مسح</button></div><div id="historyList" class="history-list"><p class="empty-state">لا توجد قياسات محفوظة بعد.</p></div></section>
       <footer><strong>تنبيه مهم</strong><p>هذا نموذج تعليمي وليس جهازاً طبياً. القياس من المعصم بالكاميرا قد يكون غير دقيق. لا تستخدميه للتشخيص أو العلاج. إذا ظهر ألم صدر أو ضيق نفس شديد أو إغماء فاطلبي الطوارئ، بغض النظر عن القراءة.</p><p class="footer-note">Pulse AI • Educational Prototype</p></footer>
     </section>
 
-    <!-- PRESCRIPTION -->
     <section class="page" data-page="prescription" hidden>
       <button class="back-link" type="button" data-go="home">← الرئيسية</button>
-      <div class="page-heading"><p class="eyebrow">MEDICATION EXPLAINER</p><h2>تحليل الوصفات الطبية</h2><p>ارفعي صورة واضحة لاستخراج النص العربي والإنجليزي منها، ثم راجعي النص قبل استخدامه.</p></div>
+      <div class="page-heading"><p class="eyebrow">AI MEDICATION EXPLAINER</p><h2>تحليل الوصفات الطبية</h2><p>ارفعي صورة الوصفة، وسيحاول الذكاء الاصطناعي قراءة الأدوية وشرحها.</p></div>
       <div class="feature-card">
         <div class="feature-icon">✚</div><h3>افهمي أدويتك بصورة أوضح</h3>
-        <p>الهدف هو توضيح اسم الدواء واستخداماته وآثاره الجانبية والتحذيرات، بلغة بسيطة.</p>
+        <p>يدعم الوصفات المطبوعة والمكتوبة بخط اليد. إذا كان اسم الدواء أو مقدار الجرعة غير واضح، سيطلب التطبيق التأكد بدلاً من التخمين.</p>
         <label class="upload-button" for="prescriptionFile">اختيار صورة الوصفة</label>
-        <input id="prescriptionFile" type="file" accept="image/*" hidden>
+        <input id="prescriptionFile" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
         <div id="prescriptionPreview" class="upload-preview">لم يتم اختيار صورة بعد.</div>
-        <button id="runOcrBtn" class="primary-btn full-btn" type="button" disabled>استخراج النص من الوصفة</button>
-        <p id="ocrStatus" class="message" role="status">اختاري صورة واضحة لبدء القراءة.</p>
-        <div id="ocrProgressWrap" class="ocr-progress-wrap" hidden><div class="ocr-progress-track"><div id="ocrProgressBar"></div></div><small id="ocrProgressLabel">جارٍ تجهيز محرك القراءة…</small></div>
-        <label class="ocr-result-label" for="ocrResult">النص المستخرج — راجعيه وصححيه</label>
-        <textarea id="ocrResult" class="ocr-result" rows="7" placeholder="سيظهر النص المستخرج هنا…" spellcheck="false"></textarea>
-        <button id="copyOcrBtn" class="secondary-btn full-btn" type="button" disabled>نسخ النص المستخرج</button>
+        <div class="prescription-actions">
+          <button id="runPrescriptionBtn" class="primary-btn full-btn" type="button" disabled>تحليل الوصفة بالذكاء الاصطناعي</button>
+          <button id="changePrescriptionBtn" class="secondary-btn full-btn" type="button">اختيار صورة أخرى</button>
+        </div>
+        <p id="prescriptionStatus" class="prescription-status" role="status" aria-live="polite">اختاري صورة واضحة للوصفة للبدء.</p>
+        <section id="prescriptionResult" class="prescription-result" hidden>
+          <h3>نتيجة تحليل الوصفة</h3>
+          <div id="prescriptionResultText" class="prescription-result-text"></div>
+          <div id="prescriptionWarning" class="prescription-warning" hidden></div>
+        </section>
       </div>
-      <div class="notice-card"><strong>تنبيه طبي مهم</strong><p>تقنية OCR تتعرف على الحروف وقد تخطئ، خصوصاً مع الخط اليدوي أو الصور غير الواضحة. لا تعتمدي على النص المستخرج لتحديد اسم الدواء أو الجرعة قبل مراجعته مع الصيدلي أو الطبيب. هذه المرحلة تستخرج النص فقط ولا تشخّص ولا تحلل الأدوية.</p></div>
+      <div class="notice-card"><strong>تنبيه صحي مهم</strong><p>التحليل مساعد لفهم الوصفة وليس بديلاً عن الصيدلي. لا تبدئي دواءً أو تغيّري جرعته اعتماداً على التطبيق وحده. يجب تأكيد أي اسم أو جرعة غير واضحة مع الصيدلي أو الطبيب.</p></div>
     </section>
 
-    <!-- SYMPTOMS -->
     <section class="page" data-page="symptoms" hidden>
       <button class="back-link" type="button" data-go="home">← الرئيسية</button>
       <div class="page-heading"><p class="eyebrow">SYMPTOM GUIDE</p><h2>تحليل الأعراض</h2><p>واجهة مخصصة لجمع وصف الأعراض وتقديم معلومات صحية عامة.</p></div>
@@ -134,7 +112,6 @@
       <div class="notice-card"><strong>متى تطلبين المساعدة؟</strong><p>الأعراض الشديدة أو المفاجئة، مثل ألم الصدر أو صعوبة التنفس أو فقدان الوعي، تحتاج إلى مساعدة طبية عاجلة ولا تنتظر تحليلاً من التطبيق.</p></div>
     </section>
 
-    <!-- VOICE -->
     <section class="page" data-page="voice" hidden>
       <button class="back-link" type="button" data-go="home">← الرئيسية</button>
       <div class="page-heading"><p class="eyebrow">VOICE ASSISTANT</p><h2>المساعد الصوتي</h2><p>قراءة الشروحات بصوت مسموع لتسهيل استخدامها، خصوصاً لكبار السن.</p></div>
@@ -142,14 +119,12 @@
       <div class="notice-card"><strong>ملاحظة تقنية</strong><p>الصوت التجريبي يستخدم الأصوات المتاحة في الهاتف. المحادثة الصوتية الذكية تحتاج ربط خدمة إضافية لاحقاً.</p></div>
     </section>
 
-    <!-- SLEEP -->
     <section class="page" data-page="sleep" hidden>
       <button class="back-link" type="button" data-go="home">← الرئيسية</button>
       <div class="page-heading"><p class="eyebrow">SLEEP TRACKER</p><h2>تحليل النوم</h2><p>متابعة عادات النوم اعتماداً على البيانات التي يدخلها المستخدم.</p></div>
       <div class="feature-card"><div class="feature-icon">☾</div><h3>نومك جزء من صحتك</h3><p>ستتم إضافة تسجيل وقت النوم والاستيقاظ، ثم عرض ملخصات واتجاهات أسبوعية.</p><div class="coming-soon">سيتم تفعيل سجل النوم لاحقاً</div></div>
     </section>
 
-    <!-- RECORDS -->
     <section class="page" data-page="records" hidden>
       <button class="back-link" type="button" data-go="home">← الرئيسية</button>
       <div class="page-heading"><p class="eyebrow">PERSONAL HEALTH</p><h2>السجل الصحي</h2><p>مكان موحد لمراجعة القياسات والبيانات التي تحفظينها داخل التطبيق.</p></div>
@@ -157,7 +132,6 @@
       <div class="notice-card"><p>البيانات الحالية تُحفظ محلياً على هذا المتصفح. لا تحفظي معلومات طبية شديدة الحساسية على جهاز مشترك.</p></div>
     </section>
   </main>
-
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">
     <button class="nav-item active" type="button" data-go="home"><span>⌂</span><small>الرئيسية</small></button>
     <button class="nav-item" type="button" data-go="pulse"><span>♡</span><small>النبض</small></button>
@@ -165,7 +139,6 @@
     <button class="nav-item" type="button" data-go="records"><span>▤</span><small>السجل</small></button>
   </nav>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="script.js?v=4"></script>
 </body>
 </html>
