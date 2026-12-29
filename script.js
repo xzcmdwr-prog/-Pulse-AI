@@ -89,9 +89,9 @@ $("langBtn").addEventListener("click",()=>{
  $("langBtn").textContent=lang==="ar"?"EN":"عربي";$("statusText").textContent=tr("ready");$("resultHint").textContent=tr("place");msg(tr("offline"));renderHistory();
 });
 
-// Page navigation: cards, bottom navigation and swipe all use the same page controller.
+// Reliable touch navigation: event delegation handles service icons and bottom navigation.
 const pageOrder=["home","pulse","prescription","symptoms","voice","sleep","records"];
-let currentPage="home",touchStart=null;
+let currentPage="home";
 function showPage(name){
  if(!pageOrder.includes(name))return;
  if(currentPage==="pulse"&&name!=="pulse"&&running)stop(false);
@@ -101,18 +101,12 @@ function showPage(name){
  window.scrollTo({top:0,behavior:"smooth"});
  if(name==="records")renderHistory();
 }
-document.querySelectorAll("[data-go]").forEach(button=>button.addEventListener("click",()=>showPage(button.dataset.go)));
-const viewport=$("pageViewport");
-viewport.addEventListener("touchstart",e=>{if(e.touches.length===1)touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
-viewport.addEventListener("touchend",e=>{
- if(!touchStart)return;
- const dx=e.changedTouches[0].clientX-touchStart.x,dy=e.changedTouches[0].clientY-touchStart.y;touchStart=null;
- if(Math.abs(dx)<75||Math.abs(dx)<Math.abs(dy)*1.25)return;
- const index=pageOrder.indexOf(currentPage);
- // In RTL, a leftward swipe advances to the next service.
- const next=dx<0?index+1:index-1;
- if(next>=0&&next<pageOrder.length)showPage(pageOrder[next]);
-},{passive:true});
+document.addEventListener("click",e=>{
+ const button=e.target.closest("[data-go]");
+ if(!button)return;
+ e.preventDefault();
+ showPage(button.dataset.go);
+});
 
 // Local preview only; OCR and AI interpretation are not connected yet.
 let previewUrl=null;

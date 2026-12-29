@@ -18,12 +18,15 @@ button:focus-visible{outline:2px solid #6ce0d0;outline-offset:3px}
 .section-title,.section-heading{display:flex;align-items:center;justify-content:space-between}
 .section-title{margin:0 2px 13px}.section-title h2,.section-heading h2{font-size:19px;margin:2px 0}
 .small-count{font-size:11px;color:#7fd8cd;background:#173d43;padding:7px 10px;border-radius:20px}
-.service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.service-card{position:relative;text-align:right;min-height:146px;padding:15px 14px;background:var(--panel);border:1px solid var(--border);border-radius:19px;color:var(--text);display:flex;flex-direction:column;align-items:flex-start;gap:7px;transition:transform .15s,border-color .15s}
-.service-card:active{transform:scale(.98)}.service-card:hover{border-color:#4c8c89}
-.service-card.pulse-service{background:linear-gradient(145deg,#173d43,#172538);border-color:#28665f}
-.service-icon{width:42px;height:42px;border-radius:14px;background:#1c3d49;color:var(--teal);display:grid;place-items:center;font-size:25px;margin-bottom:3px}
-.service-card strong{font-size:15px}.service-desc{font-size:11px;color:var(--muted);line-height:1.5}.service-arrow{position:absolute;left:14px;bottom:13px;color:var(--teal);font-size:19px}
+.service-carousel-wrap{margin:10px -2px 0}
+.service-carousel{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 2px 14px;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.service-carousel::-webkit-scrollbar{display:none}
+.service-tile{flex:0 0 126px;min-height:142px;scroll-snap-align:center;border:1px solid var(--border);border-radius:22px;background:linear-gradient(155deg,#19283a,#121d2d);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:14px 9px;box-shadow:0 8px 22px #0002;transition:transform .18s,border-color .18s,background .18s}
+.service-tile:active{transform:scale(.95);border-color:var(--teal)}
+.service-tile.pulse-service{background:linear-gradient(155deg,#174b4b,#172b3b);border-color:#367b75}
+.service-icon{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#285d67,#183344);border:1px solid #3a7278;color:#80e8d8;display:grid;place-items:center;font-size:32px;box-shadow:0 0 0 6px #55d5c510}
+.service-tile strong{font-size:13px;white-space:nowrap}.service-tile small{font-size:10px;color:var(--muted)}
+.carousel-hint{display:flex;justify-content:space-between;align-items:center;color:#8fa1b8;font-size:11px;padding:0 7px 5px}.carousel-dots{letter-spacing:4px;color:#4b8d8a;font-size:9px}
 .home-note,.notice-card{display:flex;gap:10px;align-items:flex-start;background:#172538;border:1px solid #2a4057;border-radius:16px;padding:13px 14px;margin-top:17px;color:#b8c5d8}
 .home-note p,.notice-card p{margin:0;font-size:12px;line-height:1.8}.note-icon{color:var(--teal);font-size:18px}
 .back-link{border:0;background:transparent;color:var(--teal);padding:5px 0 13px;font-size:14px}
@@ -59,4 +62,4 @@ button:focus-visible{outline:2px solid #6ce0d0;outline-offset:3px}
 .bottom-nav{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,620px);padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:#111b2aee;backdrop-filter:blur(14px);border-top:1px solid #2b3a50;display:flex;justify-content:space-around}
 .nav-item{border:0;background:transparent;color:#8796ad;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px;padding:3px 8px}
 .nav-item span{font-size:23px;line-height:1.1}.nav-item small{font-size:10px}.nav-item.active{color:var(--teal)}
-@media(max-width:380px){.app-shell{padding-inline:12px}.service-grid{gap:8px}.service-card{padding:12px;min-height:140px}.welcome-card{padding:17px}.welcome-symbol{width:64px;height:64px;flex-basis:64px;font-size:38px}.bpm{font-size:68px}}
+@media(max-width:380px){.app-shell{padding-inline:12px}.service-tile{flex-basis:116px;min-height:134px}.welcome-card{padding:17px}.welcome-symbol{width:64px;height:64px;flex-basis:64px;font-size:38px}.bpm{font-size:68px}}

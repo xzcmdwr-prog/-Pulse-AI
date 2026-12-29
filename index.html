@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0b101b">
 <meta name="description" content="Pulse AI - مساعد صحي ذكي">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <title>Pulse AI | نبض</title>
 </head>
 <body>
@@ -38,31 +38,28 @@
         <span class="small-count">06 خدمات</span>
       </div>
 
-      <div class="service-grid">
-        <button class="service-card pulse-service" type="button" data-go="pulse">
-          <span class="service-icon">♡</span><strong>قياس النبض</strong>
-          <span class="service-desc">تقدير النبض بالكاميرا</span><span class="service-arrow">←</span>
-        </button>
-        <button class="service-card" type="button" data-go="prescription">
-          <span class="service-icon">✚</span><strong>تحليل الوصفات</strong>
-          <span class="service-desc">معلومات الأدوية والتنبيهات</span><span class="service-arrow">←</span>
-        </button>
-        <button class="service-card" type="button" data-go="symptoms">
-          <span class="service-icon">⌕</span><strong>تحليل الأعراض</strong>
-          <span class="service-desc">معلومات وإرشادات عامة</span><span class="service-arrow">←</span>
-        </button>
-        <button class="service-card" type="button" data-go="voice">
-          <span class="service-icon">◖</span><strong>المساعد الصوتي</strong>
-          <span class="service-desc">استمعي للشرح بصوت واضح</span><span class="service-arrow">←</span>
-        </button>
-        <button class="service-card" type="button" data-go="sleep">
-          <span class="service-icon">☾</span><strong>تحليل النوم</strong>
-          <span class="service-desc">متابعة عادات النوم</span><span class="service-arrow">←</span>
-        </button>
-        <button class="service-card" type="button" data-go="records">
-          <span class="service-icon">▤</span><strong>السجل الصحي</strong>
-          <span class="service-desc">مراجعة قياساتك المحفوظة</span><span class="service-arrow">←</span>
-        </button>
+      <div class="service-carousel-wrap">
+        <div class="service-carousel" id="serviceCarousel" aria-label="اسحبي يميناً ويساراً لاستعراض الخدمات">
+          <button class="service-tile pulse-service" type="button" data-go="pulse" aria-label="فتح قياس النبض">
+            <span class="service-icon">♡</span><strong>قياس النبض</strong><small>الكاميرا</small>
+          </button>
+          <button class="service-tile" type="button" data-go="prescription" aria-label="فتح تحليل الوصفات">
+            <span class="service-icon">✚</span><strong>الوصفات</strong><small>الأدوية</small>
+          </button>
+          <button class="service-tile" type="button" data-go="symptoms" aria-label="فتح تحليل الأعراض">
+            <span class="service-icon">⌕</span><strong>الأعراض</strong><small>إرشادات</small>
+          </button>
+          <button class="service-tile" type="button" data-go="voice" aria-label="فتح المساعد الصوتي">
+            <span class="service-icon">♫</span><strong>المساعد الصوتي</strong><small>استماع</small>
+          </button>
+          <button class="service-tile" type="button" data-go="sleep" aria-label="فتح تحليل النوم">
+            <span class="service-icon">☾</span><strong>النوم</strong><small>المتابعة</small>
+          </button>
+          <button class="service-tile" type="button" data-go="records" aria-label="فتح السجل الصحي">
+            <span class="service-icon">▤</span><strong>السجل الصحي</strong><small>قياساتك</small>
+          </button>
+        </div>
+        <div class="carousel-hint"><span>اسحبي لاستعراض بقية الخدمات</span><span class="carousel-dots">● ● ●</span></div>
       </div>
 
       <div class="home-note">
@@ -162,6 +159,6 @@
     <button class="nav-item" type="button" data-go="records"><span>▤</span><small>السجل</small></button>
   </nav>
 </div>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
