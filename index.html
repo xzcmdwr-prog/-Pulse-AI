@@ -3,62 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b101b">
+<meta name="theme-color" content="#060c17">
 <meta name="description" content="Pulse AI - مساعد صحي ذكي">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=6">
 <title>Pulse AI | نبض</title>
-<style>
-.prescription-actions{display:grid;gap:10px;margin-top:14px}
-.prescription-result{margin-top:16px;background:#111b2a;border:1px solid #34465f;border-radius:16px;padding:15px}
-.prescription-result h3{margin:0 0 10px;color:#75d9cd;font-size:17px}
-.prescription-result-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;font-size:14px;color:#eef3fa}
-.prescription-status{min-height:24px;margin:12px 0;color:#b8c5d8;font-size:13px;line-height:1.7}
-.prescription-warning{margin-top:12px;padding:12px;border-radius:12px;background:#49391e;color:#ffe0a0;font-size:12px;line-height:1.8}
-#runPrescriptionBtn:disabled{opacity:.5;cursor:not-allowed}
-</style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></symbol><symbol id="i-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 12 3-9 1.8 3H22"/></symbol><symbol id="i-rx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M12 9.5v6M9 12.500h6"/></symbol><symbol id="i-records" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.500"/><path d="M4 4v4.500h4.500M12 8v4.500l3 2"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h.01"/></symbol><symbol id="i-symptom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500M11 8.500v5M8.500 11h5"/></symbol><symbol id="i-voice" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.500v3"/></symbol><symbol id="i-sleep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.500 3 8 7 10 4-2 7-5.500 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7.500 9 12 4.500 16.500 9M5 16v3h14v-3"/></symbol></svg>
 <div class="app-shell">
   <header class="topbar">
-    <div class="brand-mark">♥</div>
+    <div class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="lg-hex" d="M24 3 42 13.5v21L24 45 6 34.500v-21z"/><path class="lg-line" d="M9 25h8l4-10 6 19 4-12 2 3h6"/><circle cx="24" cy="3" r="2.5"/><circle cx="42" cy="34.500" r="2.5"/><circle cx="6" cy="34.500" r="2.5"/></svg></div>
     <div class="brand-copy">
-      <p class="eyebrow">SMART HEALTH • AI ASSISTANT</p>
-      <h1>Pulse <span>AI</span></h1>
-      <p class="subtitle">مساعدك الصحي الذكي</p>
+      <h1>Pulse <span>AI</span> <b>| نبض</b></h1>
+      <p class="subtitle" dir="ltr">Smart Healthcare, Powered by AI.</p>
     </div>
     <button id="langBtn" class="lang-btn" type="button">EN</button>
   </header>
   <main id="pageViewport" class="page-viewport">
     <section class="page active" data-page="home" aria-label="الرئيسية">
       <div class="welcome-card">
-        <div>
-          <p class="eyebrow">WELCOME TO PULSE AI</p>
-          <h2>صحتك أقرب…<br><span>بخطوة ذكية</span></h2>
-          <p>اختاري الخدمة الصحية التي تريدين استخدامها.</p>
-        </div>
-        <div class="welcome-symbol">✚</div>
+        <p class="hero-chip"><i></i> مساعدك الصحي الذكي</p>
+        <h2>صحتك أقرب…<br><span>بخطوة ذكية</span></h2>
+        <p class="hero-text">نبض يجمع قياس النبض بالكاميرا وقراءة الوصفات الطبية بالذكاء الاصطناعي في مكان واحد.</p>
+        <svg class="neuro" viewBox="0 0 320 72" aria-hidden="true"><path class="neuro-net" d="M190 36 222 14 258 30 296 10M190 36 224 58 258 30 292 54M222 14 224 58M258 30 314 34M296 10 314 34 292 54"/><path class="neuro-ecg" pathLength="100" d="M0 36H52l8-8 9 16 8-8h24l9-28 13 52 11-36 8 12h48"/><g class="neuro-nodes"><circle cx="190" cy="36" r="4"/><circle cx="222" cy="14" r="3"/><circle cx="224" cy="58" r="3"/><circle cx="258" cy="30" r="4.5"/><circle cx="296" cy="10" r="3"/><circle cx="292" cy="54" r="3"/><circle cx="314" cy="34" r="3.5"/></g></svg>
+        <div class="hero-actions"><button type="button" class="primary-btn" data-go="pulse">ابدئي قياس النبض</button><button type="button" class="ghost-btn" data-go="prescription">تحليل وصفة</button></div>
       </div>
       <div class="section-title">
         <div><p class="eyebrow">YOUR HEALTH TOOLS</p><h2>الخدمات الصحية</h2></div>
         <span class="small-count">06 خدمات</span>
       </div>
       <div class="service-carousel-wrap">
-        <div class="service-carousel" id="serviceCarousel" aria-label="اسحبي يميناً ويساراً لاستعراض الخدمات">
-          <button class="service-tile pulse-service" type="button" data-go="pulse" aria-label="فتح قياس النبض"><span class="service-icon">♡</span><strong>قياس النبض</strong><small>الكاميرا</small></button>
-          <button class="service-tile" type="button" data-go="prescription" aria-label="فتح تحليل الوصفات"><span class="service-icon">✚</span><strong>الوصفات</strong><small>الأدوية</small></button>
-          <button class="service-tile" type="button" data-go="symptoms" aria-label="فتح تحليل الأعراض"><span class="service-icon">⌕</span><strong>الأعراض</strong><small>إرشادات</small></button>
-          <button class="service-tile" type="button" data-go="voice" aria-label="فتح المساعد الصوتي"><span class="service-icon">♫</span><strong>المساعد الصوتي</strong><small>استماع</small></button>
-          <button class="service-tile" type="button" data-go="sleep" aria-label="فتح تحليل النوم"><span class="service-icon">☾</span><strong>النوم</strong><small>المتابعة</small></button>
-          <button class="service-tile" type="button" data-go="records" aria-label="فتح السجل الصحي"><span class="service-icon">▤</span><strong>السجل الصحي</strong><small>قياساتك</small></button>
+        <div class="service-carousel" id="serviceCarousel" aria-label="الخدمات الصحية">
+          <button class="service-tile pulse-service" type="button" data-go="pulse" aria-label="فتح قياس النبض"><span class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-pulse"/></svg></span><strong>قياس النبض</strong><small>تقدير تعليمي بالكاميرا</small></button>
+          <button class="service-tile rx-service" type="button" data-go="prescription" aria-label="فتح تحليل الوصفات"><span class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-rx"/></svg></span><strong>تحليل الوصفات</strong><small>مطبوعة أو بخط اليد</small></button>
+          <button class="service-tile " type="button" data-go="records" aria-label="فتح السجل الصحي"><span class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-records"/></svg></span><strong>السجل الصحي</strong><small>قياساتك السابقة</small></button>
+          <button class="service-tile " type="button" data-go="voice" aria-label="فتح المساعد الصوتي"><span class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-voice"/></svg></span><strong>المساعد الصوتي</strong><small>شرح تجريبي</small></button>
+          <button class="service-tile soon" type="button" data-go="symptoms" aria-label="فتح تحليل الأعراض"><span class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-symptom"/></svg></span><strong>الأعراض</strong><small>قريباً</small></button>
+          <button class="service-tile soon" type="button" data-go="sleep" aria-label="فتح تحليل النوم"><span class="service-icon"><svg class="ic" aria-hidden="true"><use href="#i-sleep"/></svg></span><strong>النوم</strong><small>قريباً</small></button>
         </div>
-        <div class="carousel-hint"><span>اسحبي لاستعراض بقية الخدمات</span><span class="carousel-dots">● ● ●</span></div>
       </div>
-      <div class="home-note"><span class="note-icon">ⓘ</span><p>Pulse AI يقدم معلومات إرشادية ولا يستبدل الطبيب أو الصيدلي.</p></div>
+      <div class="home-note"><svg class="ic note-icon" aria-hidden="true"><use href="#i-shield"/></svg><p>Pulse AI يقدم معلومات إرشادية ولا يستبدل الطبيب أو الصيدلي.</p></div>
     </section>
 
     <section class="page" data-page="pulse" aria-label="قياس النبض" hidden>
-      <button class="back-link" type="button" data-go="home">← الرئيسية</button>
+      <button class="back-link" type="button" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg> الرئيسية</button>
       <div class="page-heading"><p class="eyebrow">OPTICAL PULSE MONITOR</p><h2>قياس النبض</h2><p>تقدير تعليمي لمعدل ضربات القلب من باطن المعصم.</p></div>
       <section class="hero-card">
         <div class="live-row"><span><span class="live-dot"></span><span id="statusText">جاهز للقياس</span></span><span class="camera-badge">PPG</span></div>
@@ -83,13 +77,15 @@
     </section>
 
     <section class="page" data-page="prescription" hidden>
-      <button class="back-link" type="button" data-go="home">← الرئيسية</button>
+      <button class="back-link" type="button" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg> الرئيسية</button>
       <div class="page-heading"><p class="eyebrow">AI MEDICATION EXPLAINER</p><h2>تحليل الوصفات الطبية</h2><p>ارفعي صورة الوصفة، وسيحاول الذكاء الاصطناعي قراءة الأدوية وشرحها.</p></div>
       <div class="feature-card">
-        <div class="feature-icon">✚</div><h3>افهمي أدويتك بصورة أوضح</h3>
+        <div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-rx"/></svg></div><h3>افهمي أدويتك بصورة أوضح</h3>
         <p>يدعم الوصفات المطبوعة والمكتوبة بخط اليد. إذا كان اسم الدواء أو مقدار الجرعة غير واضح، سيطلب التطبيق التأكد بدلاً من التخمين.</p>
-        <label class="upload-button" for="prescriptionFile">اختيار صورة الوصفة</label>
-        <input id="prescriptionFile" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" hidden>
+        <label class="upload-button" for="prescriptionCamera"><svg class="ic" aria-hidden="true"><use href="#i-rx"/></svg> التقاط صورة بالكاميرا</label>
+        <label class="upload-button alt" for="prescriptionFile"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg> اختيار من المعرض</label>
+        <input id="prescriptionCamera" type="file" accept="image/*" capture="environment" hidden>
+        <input id="prescriptionFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
         <div id="prescriptionPreview" class="upload-preview">لم يتم اختيار صورة بعد.</div>
         <div class="prescription-actions">
           <button id="runPrescriptionBtn" class="primary-btn full-btn" type="button" disabled>تحليل الوصفة بالذكاء الاصطناعي</button>
@@ -106,39 +102,53 @@
     </section>
 
     <section class="page" data-page="symptoms" hidden>
-      <button class="back-link" type="button" data-go="home">← الرئيسية</button>
+      <button class="back-link" type="button" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg> الرئيسية</button>
       <div class="page-heading"><p class="eyebrow">SYMPTOM GUIDE</p><h2>تحليل الأعراض</h2><p>واجهة مخصصة لجمع وصف الأعراض وتقديم معلومات صحية عامة.</p></div>
-      <div class="feature-card"><div class="feature-icon">⌕</div><h3>ما الذي تشعرين به؟</h3><p>ستتم إضافة أسئلة عن نوع العرض ومدته وشدته والأعراض المصاحبة.</p><div class="coming-soon">سيتم تفعيل التحليل الذكي لاحقاً</div></div>
+      <div class="feature-card"><div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-symptom"/></svg></div><h3>ما الذي تشعرين به؟</h3><p>ستتم إضافة أسئلة عن نوع العرض ومدته وشدته والأعراض المصاحبة.</p><div class="coming-soon">سيتم تفعيل التحليل الذكي لاحقاً</div></div>
       <div class="notice-card"><strong>متى تطلبين المساعدة؟</strong><p>الأعراض الشديدة أو المفاجئة، مثل ألم الصدر أو صعوبة التنفس أو فقدان الوعي، تحتاج إلى مساعدة طبية عاجلة ولا تنتظر تحليلاً من التطبيق.</p></div>
     </section>
 
     <section class="page" data-page="voice" hidden>
-      <button class="back-link" type="button" data-go="home">← الرئيسية</button>
+      <button class="back-link" type="button" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg> الرئيسية</button>
       <div class="page-heading"><p class="eyebrow">VOICE ASSISTANT</p><h2>المساعد الصوتي</h2><p>قراءة الشروحات بصوت مسموع لتسهيل استخدامها، خصوصاً لكبار السن.</p></div>
-      <div class="feature-card voice-card"><div class="voice-orb">♫</div><h3>استمعي إلى شرح تجريبي</h3><p id="voiceText">مرحباً بك في Pulse AI. هذا المساعد سيقرأ المعلومات الصحية بلغة عربية واضحة.</p><button id="speakBtn" class="primary-btn full-btn" type="button">▶ استمعي الآن</button><button id="stopSpeakBtn" class="secondary-btn full-btn" type="button">إيقاف الصوت</button></div>
+      <div class="feature-card voice-card"><div class="voice-orb"><svg class="ic" aria-hidden="true"><use href="#i-voice"/></svg></div><h3>استمعي إلى شرح تجريبي</h3><p id="voiceText">مرحباً بك في Pulse AI. هذا المساعد سيقرأ المعلومات الصحية بلغة عربية واضحة.</p><button id="speakBtn" class="primary-btn full-btn" type="button">▶ استمعي الآن</button><button id="stopSpeakBtn" class="secondary-btn full-btn" type="button">إيقاف الصوت</button></div>
       <div class="notice-card"><strong>ملاحظة تقنية</strong><p>الصوت التجريبي يستخدم الأصوات المتاحة في الهاتف. المحادثة الصوتية الذكية تحتاج ربط خدمة إضافية لاحقاً.</p></div>
     </section>
 
     <section class="page" data-page="sleep" hidden>
-      <button class="back-link" type="button" data-go="home">← الرئيسية</button>
+      <button class="back-link" type="button" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg> الرئيسية</button>
       <div class="page-heading"><p class="eyebrow">SLEEP TRACKER</p><h2>تحليل النوم</h2><p>متابعة عادات النوم اعتماداً على البيانات التي يدخلها المستخدم.</p></div>
-      <div class="feature-card"><div class="feature-icon">☾</div><h3>نومك جزء من صحتك</h3><p>ستتم إضافة تسجيل وقت النوم والاستيقاظ، ثم عرض ملخصات واتجاهات أسبوعية.</p><div class="coming-soon">سيتم تفعيل سجل النوم لاحقاً</div></div>
+      <div class="feature-card"><div class="feature-icon"><svg class="ic" aria-hidden="true"><use href="#i-sleep"/></svg></div><h3>نومك جزء من صحتك</h3><p>ستتم إضافة تسجيل وقت النوم والاستيقاظ، ثم عرض ملخصات واتجاهات أسبوعية.</p><div class="coming-soon">سيتم تفعيل سجل النوم لاحقاً</div></div>
     </section>
 
     <section class="page" data-page="records" hidden>
-      <button class="back-link" type="button" data-go="home">← الرئيسية</button>
+      <button class="back-link" type="button" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg> الرئيسية</button>
       <div class="page-heading"><p class="eyebrow">PERSONAL HEALTH</p><h2>السجل الصحي</h2><p>مكان موحد لمراجعة القياسات والبيانات التي تحفظينها داخل التطبيق.</p></div>
       <section class="history-card"><div class="section-heading"><h2>قياسات النبض المحفوظة</h2><button id="clearRecordsBtn" class="text-btn" type="button">مسح السجل</button></div><div id="recordsList" class="history-list"><p class="empty-state">لا توجد قياسات محفوظة بعد.</p></div></section>
+      <section class="history-card"><div class="section-heading"><h2>تحليلات الوصفات</h2><button id="clearPrescriptionsBtn" class="text-btn" type="button">مسح</button></div><div id="prescriptionHistoryList" class="history-list"></div></section>
       <div class="notice-card"><p>البيانات الحالية تُحفظ محلياً على هذا المتصفح. لا تحفظي معلومات طبية شديدة الحساسية على جهاز مشترك.</p></div>
+    </section>
+    <section class="page" data-page="about" aria-label="المعلومات والإعدادات" hidden>
+      <button class="back-link" type="button" data-go="home"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg> الرئيسية</button>
+      <div class="page-heading"><p class="eyebrow">ABOUT & SETTINGS</p><h2>المعلومات والإعدادات</h2><p>تعرّفي على التطبيق وكيف يتعامل مع بياناتك.</p></div>
+      <div class="feature-card about-hero"><div class="brand-mark big"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="lg-hex" d="M24 3 42 13.5v21L24 45 6 34.500v-21z"/><path class="lg-line" d="M9 25h8l4-10 6 19 4-12 2 3h6"/><circle cx="24" cy="3" r="2.5"/><circle cx="42" cy="34.500" r="2.5"/><circle cx="6" cy="34.500" r="2.5"/></svg></div><h3>Pulse AI | نبض</h3><p dir="ltr">Smart Healthcare, Powered by AI.</p><span class="version">نموذج تعليمي • v0.3</span></div>
+      <div class="info-list">
+        <div><strong>اللغة</strong><p>زر EN / عربي في أعلى الشاشة. الترجمة الإنجليزية الحالية جزئية.</p></div>
+        <div><strong>بياناتك</strong><p>سجل النبض ونصوص آخر 10 تحليلات للوصفات محفوظة على هذا المتصفح فقط. صورة الوصفة تُرسل عبر الإنترنت إلى خدمة التحليل (Cloudflare Worker ثم Gemini).</p></div>
+        <div><strong>التقنيات</strong><p dir="ltr">HTML · CSS · JavaScript · Camera PPG · Gemini AI · Cloudflare Workers · PWA</p></div>
+        <div><strong>حدود الاستخدام</strong><p>التطبيق ليس جهازاً طبياً ولا يُستخدم للتشخيص أو العلاج.</p></div>
+      </div>
+      <button class="secondary-btn full-btn" type="button" data-go="records">إدارة سجل القياسات</button>
     </section>
   </main>
   <nav class="bottom-nav" aria-label="التنقل الرئيسي">
-    <button class="nav-item active" type="button" data-go="home"><span>⌂</span><small>الرئيسية</small></button>
-    <button class="nav-item" type="button" data-go="pulse"><span>♡</span><small>النبض</small></button>
-    <button class="nav-item" type="button" data-go="prescription"><span>✚</span><small>الوصفات</small></button>
-    <button class="nav-item" type="button" data-go="records"><span>▤</span><small>السجل</small></button>
+    <button class="nav-item active" type="button" data-go="home"><span><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></span><small>الرئيسية</small></button>
+    <button class="nav-item" type="button" data-go="prescription"><span><svg class="ic" aria-hidden="true"><use href="#i-rx"/></svg></span><small>الوصفات</small></button>
+    <button class="nav-item nav-main" type="button" data-go="pulse"><span><svg class="ic" aria-hidden="true"><use href="#i-pulse"/></svg></span><small>النبض</small></button>
+    <button class="nav-item" type="button" data-go="records"><span><svg class="ic" aria-hidden="true"><use href="#i-records"/></svg></span><small>السجل</small></button>
+    <button class="nav-item" type="button" data-go="about"><span><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span><small>المزيد</small></button>
   </nav>
 </div>
-<script src="script.js?v=4"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

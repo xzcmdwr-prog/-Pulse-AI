@@ -4,8 +4,23 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b101b",
-  "theme_color": "#101a2b",
+  "background_color": "#060c17",
+  "theme_color": "#060c17",
   "description": "Educational wrist pulse estimation prototype",
-  "icons": []
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "ar",
+  "dir": "rtl"
 }
